@@ -1,0 +1,19 @@
+1. Fungsi utama dari perulangan for dalam bahasa Go adalah untuk mengeksekusi blok kode secara berulang selama
+suatu kondisi tertentu bernilai benar (true). Di bahasa Go, for adalah satu-satunya konstruksi perulangan 
+yang tersedia (menggantikan fungsi while dan do-while dari bahasa lain).
+
+Tiga perulangan for:
+- Inisialisasi (Init statement):Komponen yang dieksekusi sekali saja sebelum perulangan dimulai. Biasanya 
+digunakan untuk mendeklarasikan dan memberi nilai awal pada variabel pencacah (counter).
+- Kondisi (Condition expression):Ekspresi boolean yang dievaluasi sebelum setiap iterasi/putaran perulangan. 
+Jika kondisi bernilai true, kode di dalam perulangan akan dijalankan; jika false, perulangan berhenti. 
+- Post Statement:Pernyataan yang dieksekusi di akhir setiap iterasi perulangan. Komponen ini biasanya digunakan
+untuk memperbarui (increment atau decrement) nilai variabel pencacah.
+
+2. for dengan Tiga Komponen (Standard / Complete For):
+- Digunakan saat jumlah iterasi sudah diketahui secara pasti.
+- Menggabungkan inisialisasi, kondisi, dan post statement dalam satu baris deklarasi perulangan.
+for dengan Hanya Kondisi (While-like For):
+- Digunakan sebagai pengganti perulangan while.
+- Hanya mencantumkan ekspresi kondisi. Inisialisasi dilakukan di luar perulangan, sedangkan perubahan nilai 
+(post statement) dilakukan di dalam blok perulangan.
