@@ -1,0 +1,19 @@
+program konversiTemperatur
+
+kamus
+    c, r, f, k : real
+
+procedure konversiSuhu(in c : real, out r, f, k : real)
+{I.S. terdefinisi temperatur dalam satuan Celcius (c)}
+{F.S. r, f, dan k berisi hasil konversi c ke satuan Reaumur, Fahrenheit, dan Kelvin}
+algoritma
+    r <- (4.0 / 5.0) * c
+    f <- (9.0 / 5.0) * c + 32.0
+    k <- c + 273.15
+endprocedure
+
+algoritma
+    input(c)
+    konversiSuhu(c, r, f, k)
+    output(r, "R ", f, "F ", k, "K")
+endprogram

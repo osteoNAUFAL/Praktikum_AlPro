@@ -1,0 +1,51 @@
+program dataNasabah
+
+kamus
+    constant NMAX : integer <- 2022
+    type nasabah <
+        id : string
+        nama : string
+        bank : string
+        noRek : string
+    >
+    type tabNasabah : array [0..NMAX-1] of nasabah
+    T : tabNasabah
+    N, i : integer
+    bankCari : string
+
+procedure addNasabah(in/out T : tabNasabah, in/out N : integer)
+{I.S. terdefinisi array T yang berisi data sejumlah N nasabah}
+{F.S. array T bertambah 1 orang nasabah baru, tampilkan "data penuh" apabila array telah penuh}
+kamus
+    dataBaru : nasabah
+algoritma
+    if N >= NMAX then
+        output("data penuh")
+    else
+        input(dataBaru.id, dataBaru.nama, dataBaru.bank, dataBaru.noRek)
+        T[N] <- dataBaru
+        N <- N + 1
+    endif
+endprocedure
+
+procedure cetak(in T : tabNasabah, in N : integer, in X : string)
+{I.S. terdefinisi array T yang berisi data sejumlah N nasabah, dan string X}
+{F.S. menampilkan data nasabah yang menabung pada bank X}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to N - 1 do
+        if T[i].bank = X then
+            output("Kode: ", T[i].id, " , Nasabah: ", T[i].nama, " , Bank: ", T[i].bank, " , Rek: ", T[i].noRek)
+        endif
+    endfor
+endprocedure
+
+algoritma
+    N <- 0
+    for i <- 1 to 10 do
+        addNasabah(T, N)
+    endfor
+    input(bankCari)
+    cetak(T, N, bankCari)
+endprogram

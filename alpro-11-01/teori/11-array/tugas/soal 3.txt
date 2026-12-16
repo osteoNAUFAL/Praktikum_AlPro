@@ -1,0 +1,53 @@
+program cekPalindrom
+
+kamus
+    constant NMAX : integer <- 256
+    type tabInt : array [0..NMAX-1] of integer
+    A : tabInt
+    n : integer
+    status : boolean
+
+procedure isiArray(in/out T : tabInt, in n : integer)
+{I.S. n terdefinisi dan data masukan sejumlah n siap dibaca}
+{F.S. T[0..n-1] terisi n bilangan bulat dari masukan}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to n - 1 do
+        input(T[i])
+    endfor
+endprocedure
+
+procedure reverseArray(in/out T : tabInt, in n : integer)
+{I.S. T[0..n-1] terdefinisi}
+{F.S. urutan elemen pada T[0..n-1] dibalik}
+kamus
+    i, temp : integer
+algoritma
+    for i <- 0 to (n div 2) - 1 do
+        temp <- T[i]
+        T[i] <- T[n - 1 - i]
+        T[n - 1 - i] <- temp
+    endfor
+endprocedure
+
+function isPalindrom(T : tabInt, n : integer) -> boolean
+{mengembalikan true jika T[0..n-1] simetris/palindrom, false jika tidak}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to (n div 2) - 1 do
+        if T[i] <> T[n - 1 - i] then
+            return false
+        endif
+    endfor
+    return true
+endfunction
+
+algoritma
+    input(n)
+    isiArray(A, n)
+    status <- isPalindrom(A, n)
+    output(status)
+    reverseArray(A, n)
+endprogram

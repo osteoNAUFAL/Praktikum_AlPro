@@ -1,0 +1,22 @@
+(a) in b, c : integer -> 10
+- b dan c hanya menerima salinan nilai awal (10 dan 10).
+- Perubahan b (20) dan c (40) di dalam procB bersifat lokal.
+- Nilai variabel a di program utama tetap 10.
+
+(b) in b : integer, in/out c : integer -> 40
+- Awal di procB: b = 10, c merujuk ke a (10).
+- Baris 3 (b <- b + c): b menjadi 10 + 10 = 20 (a tetap 10).
+- Baris 4 (c <- a + b + c): 10 + 20 + 10 = 40.
+- Karena c bertipe in/out dan merujuk ke a, nilai a menjadi 40.
+
+(c) in/out b : integer, in c : integer -> 20
+- Awal di procB: b merujuk ke a (10), c = 10.
+- Baris 3 (b <- b + c): b menjadi 10 + 10 = 20, sehingga a menjadi 20.
+- Baris 4 (c <- a + b + c): c lokal menjadi 20 + 20 + 10 = 50.
+- Karena c bertipe in, perubahan c tidak mengubah a (tetap 20).
+
+(d) in/out b, c : integer -> 60
+- Awal di procB: b dan c sama-sama merujuk ke a (10).
+- Baris 3 (b <- b + c): b (yaitu a) menjadi 10 + 10 = 20, sehingga a dan c bernilai 20.
+- Baris 4 (c <- a + b + c): c (yaitu a) menjadi 20 + 20 + 20 = 60.
+- Nilai akhir a yang tercetak pada baris ke-13 adalah 60.

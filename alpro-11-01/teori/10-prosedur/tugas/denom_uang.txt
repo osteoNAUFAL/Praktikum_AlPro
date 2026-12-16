@@ -1,0 +1,25 @@
+program denomUang
+
+kamus
+    uang, k10, k2, k1 : integer
+
+procedure pecahUang(in uang : integer, in/out k10, k2, k1 : integer)
+{I.S. terdefinisi bilangan bulat yang menyatakan nominal uang}
+{F.S. variabel k10, k2 dan k1 berisi denom 10000, 2000 dan 1000 dari nominal uang}
+kamus
+    sisa : integer
+algoritma
+    k10 <- uang div 10000
+    sisa <- uang mod 10000
+    k2 <- sisa div 2000
+    sisa <- sisa mod 2000
+    k1 <- sisa div 1000
+endprocedure
+
+algoritma
+    input(uang)
+    pecahUang(uang, k10, k2, k1)
+    output(k10, " lembar 10000")
+    output(k2, " lembar 2000")
+    output(k1, " lembar 1000")
+endprogram

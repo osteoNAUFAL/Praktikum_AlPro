@@ -1,0 +1,47 @@
+program PertandinganBola
+{program untuk menyimpan data kemenangan 3 tim bola, dan menampilkan rata-rata kemenangan setiap timnya}
+
+kamus
+    constant NMAX : integer <- 100
+    type tabGol : array [0..NMAX-1] of integer
+    t1, t2 : tabGol
+    n1, n2 : integer
+    rata1, rata2 : real
+
+procedure inputData(in/out t : tabGol, out n : integer)
+{I.S. data kemenangan suatu tim telah siap pada piranti masukan}
+{F.S. t berisi n data kemenangan suatu tim.}
+kamus
+    gol : integer
+algoritma
+    n <- 0
+    input(gol)
+    while gol >= 0 and n < NMAX do
+        t[n] <- gol
+        n <- n + 1
+        input(gol)
+    endwhile
+endprocedure
+
+function rataan(t : tabGol, n : integer) -> real
+{diberikan array t yang berisi n data kemenangan, untuk mengembalikan rata-rata kemenangan}
+kamus
+    i, total : integer
+algoritma
+    if n <= 0 then
+        return 0.0
+    endif
+    total <- 0
+    for i <- 0 to n - 1 do
+        total <- total + t[i]
+    endfor
+    return total / n
+endfunction
+
+algoritma
+    inputData(t1, n1)
+    inputData(t2, n2)
+    rata1 <- rataan(t1, n1)
+    rata2 <- rataan(t2, n2)
+    output(rata1, " ", rata2)
+endprogram

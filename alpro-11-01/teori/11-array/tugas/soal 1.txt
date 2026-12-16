@@ -1,0 +1,27 @@
+program jarakTitik
+
+kamus
+    type titik <
+        x : real
+        y : real
+    >
+    P1, P2, hasil : real (atau P1, P2 : titik; hasil : real)
+
+function akar(x : real) -> real
+{diterima nilai suatu x untuk mengembalikan akar kuadrat dari x, fungsi ini terdefinisi dan tinggal digunakan saja}
+
+function jarak(P1, P2 : titik) -> real
+{diterima nilai sumbu dari titik P1 dan P2, untuk mengembalikan jarak dari P1 dan P2}
+kamus
+    dx, dy : real
+algoritma
+    dx <- P1.x - P2.x
+    dy <- P1.y - P2.y
+    return akar(dx * dx + dy * dy)
+endfunction
+
+algoritma
+    input(P1.x, P1.y, P2.x, P2.y)
+    hasil <- jarak(P1, P2)
+    output(hasil)
+endprogram
