@@ -1,0 +1,81 @@
+program Himpunan
+
+kamus
+    constant nMax : integer <- 37
+    type tHimpunan <
+        anggota : array [1..nMax] of integer
+        panjang : integer
+    >
+    set1, set2 : tHimpunan
+
+procedure bacaMasukan(in/out set : tHimpunan)
+{IS. data himpunan telah siap pada piranti masukan}
+{FS. array anggota dari set berisi sejumlah bilangan}
+kamus
+    x : integer
+    duplikat : boolean
+algoritma
+    set.panjang <- 0
+    duplikat <- false
+    while not duplikat and set.panjang < nMax do
+        input(x)
+        if ada(set, x) then
+            duplikat <- true
+        else
+            set.panjang <- set.panjang + 1
+            set.anggota[set.panjang] <- x
+        endif
+    endwhile
+endprocedure
+
+function ada(set : tHimpunan, x : integer) -> boolean
+kamus
+    i : integer
+algoritma
+    for i <- 1 to set.panjang do
+        if set.anggota[i] = x then
+            return true
+        endif
+    endfor
+    return false
+endfunction
+
+procedure urut(in/out set : tHimpunan)
+{IS. terdefinisi himpunan set}
+{FS. array anggota dari set terurut menggunakan algoritma Insertion sort (ascending/descending)}
+kamus
+    i, j, key : integer
+algoritma
+    for i <- 2 to set.panjang do
+        key <- set.anggota[i]
+        j <- i - 1
+        while j >= 1 and set.anggota[j] > key do
+            set.anggota[j + 1] <- set.anggota[j]
+            j <- j - 1
+        endwhile
+        set.anggota[j + 1] <- key
+    endfor
+endprocedure
+
+function sama(set1, set2 : tHimpunan) -> boolean
+kamus
+    i : integer
+algoritma
+    if set1.panjang <> set2.panjang then
+        return false
+    endif
+    urut(set1)
+    urut(set2)
+    for i <- 1 to set1.panjang do
+        if set1.anggota[i] <> set2.anggota[i] then
+            return false
+        endif
+    endfor
+    return true
+endfunction
+
+algoritma
+    bacaMasukan(set1)
+    bacaMasukan(set2)
+    output(sama(set1, set2))
+endprogram

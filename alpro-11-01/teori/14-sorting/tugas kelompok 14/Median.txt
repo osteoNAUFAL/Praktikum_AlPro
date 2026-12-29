@@ -1,0 +1,50 @@
+program hitungMedian
+
+kamus
+    constant NMAX : integer <- 1000
+    type arrInt : array [0..NMAX-1] of real
+    A : arrInt
+    n : integer
+    med : real
+
+procedure urutkan(in/out T : arrInt, in n : integer)
+{I.S. terdefinisi array T berisi n bilangan}
+{F.S. T terurut ascending}
+kamus
+    i, j, idxMin : integer
+    temp : real
+algoritma
+    for i <- 0 to n - 2 do
+        idxMin <- i
+        for j <- i + 1 to n - 1 do
+            if T[j] < T[idxMin] then
+                idxMin <- j
+            endif
+        endfor
+        temp <- T[i]
+        T[i] <- T[idxMin]
+        T[idxMin] <- temp
+    endfor
+endprocedure
+
+function cariMedian(T : arrInt, n : integer) -> real
+kamus
+    tengah : integer
+algoritma
+    tengah <- n div 2
+    if n mod 2 = 1 then
+        return T[tengah]
+    else
+        return (T[tengah - 1] + T[tengah]) / 2.0
+    endif
+endfunction
+
+algoritma
+    input(n)
+    for i <- 0 to n - 1 do
+        input(A[i])
+    endfor
+    urutkan(A, n)
+    med <- cariMedian(A, n)
+    output(med)
+endprogram

@@ -1,0 +1,65 @@
+program Perlombaan
+
+kamus
+    constant NMAX : integer <- 100
+    type peserta <
+        nama : string
+        gold, silver, bronze : integer
+    >
+    type olimpiade : array [0..NMAX-1] of peserta
+    tab : olimpiade
+    n : integer
+
+function poin(g, s, b : integer) -> integer
+{mengembalikan nilai poin berdasarkan nilai g, s dan b yang diberikan}
+algoritma
+    return (4 * g) + (3 * s) + b
+endfunction
+
+procedure isiArray(in/out t : olimpiade, in/out n : integer)
+{IS. n data tim dan perolehan medali telah siap pada piranti masukan}
+{FS. menerima input n dan array t berisi n data tim yang mengikuti olimpiade}
+kamus
+    i : integer
+algoritma
+    input(n)
+    for i <- 0 to n - 1 do
+        input(t[i].nama, t[i].gold, t[i].silver, t[i].bronze)
+    endfor
+endprocedure
+
+procedure sorting(in/out t : olimpiade, in n : integer)
+{IS. terdefinisi sebuah array t yang berisi n data tim dan perolehan medalinya}
+{FS. array t terurut descending berdasarkan hasil perhitungan perolehan poinnya, gunakan insertion sort}
+kamus
+    i, j, keyPoin : integer
+    key : peserta
+algoritma
+    for i <- 1 to n - 1 do
+        key <- t[i]
+        keyPoin <- poin(key.gold, key.silver, key.bronze)
+        j <- i - 1
+        while j >= 0 and poin(t[j].gold, t[j].silver, t[j].bronze) < keyPoin do
+            t[j + 1] <- t[j]
+            j <- j - 1
+        endwhile
+        t[j + 1] <- key
+    endfor
+endprocedure
+
+procedure tampilArray(in t : olimpiade, in n : integer)
+{IS. terdefinisi sebuah array t yang berisi n data tim dan perolehan medalinya}
+{FS. menampilkan array t ke layar monitor}
+kamus
+    i : integer
+algoritma
+    for i <- 0 to n - 1 do
+        output(t[i].nama, " ", t[i].gold, " ", t[i].silver, " ", t[i].bronze)
+    endfor
+endprocedure
+
+algoritma
+    isiArray(tab, n)
+    sorting(tab, n)
+    tampilArray(tab, n)
+endprogram
